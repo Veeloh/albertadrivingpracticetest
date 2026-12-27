@@ -12,7 +12,7 @@ main{max-width:720px;margin:24px auto;padding:24px;background:var(--card);border
 h2{font-size:1.15rem}label{display:block;border:2px solid var(--line);padding:12px;margin:10px 0;cursor:pointer}
 label.right{border-color:var(--good);background:#18794e;color:#fff}label.wrong{border-color:#b42318;background:#b42318;color:#fff}
 button{font:inherit;background:var(--blue);color:#fff;border:0;padding:12px 24px;cursor:pointer}button:disabled{opacity:.4}
-.icon{font-size:4.5rem;text-align:center;line-height:1.3}.small{width:90px}.small .icon{font-size:2rem}.qbox{border:2px solid var(--line);padding:16px;margin:8px 0}.qbox h2{margin:0}
+.icon{font-size:4.5rem;text-align:center;line-height:1.3}.small{width:90px}.small .icon{font-size:2rem}.photo{display:block;width:100%;max-height:240px;object-fit:contain}.qbox{border:2px solid var(--line);padding:16px;margin:8px 0}.qbox h2{margin:0}
 .mid{display:grid;grid-template-columns:3fr 2fr;gap:20px;align-items:center}
 .pic:not(:empty){border:2px solid var(--line);background:#eaf6ee;padding:16px}.pic svg{display:block;width:100%;max-height:220px}
 .flash{animation:f 1s steps(2,start) infinite}@keyframes f{to{visibility:hidden}}@media(prefers-reduced-motion:reduce){.flash{animation:none}}
@@ -27,6 +27,95 @@ button{font:inherit;background:var(--blue);color:#fff;border:0;padding:12px 24px
 <script>
 // Format: [question, CORRECT answer, wrong, wrong, wrong]
 const BANK=[
+["Minimum age for a Class 7 licence:", "14", "15", "16", "18"],
+["Minimum time on a Class 7 before the Class 5 road test:", "1 year", "6 months", "18 months", "2 years"],
+["A Class 7 learner’s supervisor must be:", "Fully licensed (non-GDL), 18 or older, seated next to you", "A GDL driver, 18 or older, in any seat", "Any adult with a Class 7", "Fully licensed, 16 or older, in the back seat"],
+["The alcohol and drug limit for GDL drivers is:", "Zero", "0.02", "0.05", "0.08"],
+["The minimum time in the Class 5-GDL stage is:", "2 years", "6 months", "1 year", "3 years"],
+["How many knowledge tests may you take per day?", "One", "Two", "Three", "No limit"],
+["A new Alberta resident may use an out-of-province licence for:", "90 days", "30 days", "6 months", "1 year"],
+["A visitor with a valid out-of-province licence may drive in Alberta for up to:", "1 year", "30 days", "90 days", "2 years"],
+["A new resident must register their vehicle within:", "3 months", "2 weeks", "6 months", "1 year"],
+["While driving you must have with you your:", "Licence, insurance and registration", "Licence only", "Insurance only", "Birth certificate"],
+["Condition code A on a licence means:", "Adequate lenses are required", "Automatic transmission only", "Air brakes", "Daylight driving only"],
+["A GDL driver receives a demerit warning letter at:", "4 to 7 points", "1 to 3 points", "8 to 14 points", "15 points"],
+["Demerit points for failing to stop for a school bus:", "6", "3", "4", "7"],
+["Demerit points for following too closely:", "4", "2", "3", "6"],
+["Demerit points for failing to yield to a pedestrian in a crosswalk:", "4", "2", "3", "7"],
+["Demerit points for running a red light:", "3", "2", "5", "6"],
+["Demerit points for failing to remain at a collision scene:", "7", "3", "4", "6"],
+["Demerits are removed this long after the conviction date:", "2 years", "6 months", "1 year", "10 years"],
+["A government-approved defensive driving course can give a credit of:", "3 points", "1 point", "5 points", "7 points"],
+["Suspensions stay on your driving record for:", "10 years", "2 years", "5 years", "Forever"],
+["The WARN roadside sanction starts at a blood alcohol level of:", "50 mg per 100 mL", "20 mg per 100 mL", "100 mg per 100 mL", "150 mg per 100 mL"],
+["The FAIL roadside sanction applies at a blood alcohol level of:", "80 mg per 100 mL or more", "30 mg per 100 mL", "50 mg per 100 mL", "120 mg per 100 mL"],
+["Driving while suspended gets your vehicle seized for:", "30 days", "24 hours", "3 days", "7 days"],
+["Which can impair your driving?", "Prescription and over-the-counter medicines, fatigue and stress", "Only alcohol", "Only illegal drugs", "Only alcohol and cannabis"],
+["May you turn left on a red light?", "Yes, from a one-way onto a one-way, after stopping, unless prohibited", "Never", "Yes, from any road", "Yes, without stopping"],
+["On a horizontal traffic light, red is on the:", "Left", "Right", "Middle", "Side nearest the curb"],
+["A red X over your lane means:", "Do not drive in that lane", "Railway crossing", "Stop, then proceed", "Lane for turning left"],
+["A pentagon-shaped sign indicates:", "A school zone or area", "A construction zone", "A hospital", "A yield"],
+["A sign with a white message on a green background usually gives:", "Information such as distance to a destination", "A warning", "A prohibition", "Construction details"],
+["A blue square sign usually indicates:", "Places for fuel, food, lodging or help", "Speed limits", "Hazards", "School crossings"],
+["An orange diamond sign means:", "Construction area information", "School area", "Wildlife park", "Passing allowed"],
+["A green circle on a sign means the action shown is:", "Permitted", "Prohibited", "Recommended only for trucks", "A warning"],
+["A solid double yellow line means:", "Passing is not permitted", "Passing is permitted both ways", "Lanes go the same direction", "Parking is allowed"],
+["Inside an urban area, passing across a single solid yellow line is:", "Permitted when safe", "Never permitted", "Permitted only for trucks", "Permitted only at night"],
+["Diamond markings on a lane mean it is:", "Reserved for specific vehicles", "A passing lane", "Closed for construction", "A railway approach"],
+["A painted island may be crossed:", "To enter or leave a driveway or alley", "To pass", "To park", "To make time at a red light"],
+["May you drive in a bicycle lane?", "Only when needed to turn or to enter or leave parking", "Any time it is empty", "To pass on the right", "Never, even to turn"],
+["The minimum recommended distance between you and the steering wheel is:", "25 cm", "5 cm", "10 cm", "60 cm"],
+["Recommended hand positions on the steering wheel:", "9 and 3 o’clock", "12 and 6 o’clock", "11 and 1 o’clock", "One hand at 12 o’clock"],
+["Average driver reaction time is about:", "¾ of a second", "¼ of a second", "2 seconds", "3 seconds"],
+["Total stopping distance is made up of:", "Perception, reaction and braking distance", "Braking distance only", "Reaction and signal distance", "Following and braking distance"],
+["You must use your signal light when:", "Turning, changing lanes or leaving the curb", "Only when turning left", "Only when others are near", "Only on highways"],
+["When parallel parking, first stop about this far beside the other vehicle:", "1 m", "10 cm", "2.5 m", "3 m"],
+["Parked downhill on the right side, turn your front wheels:", "Right", "Left", "Straight", "Toward the centre line"],
+["At a stop sign with no stop line or crosswalk, stop within:", "3 m of the intersecting road", "10 m", "15 m", "The intersection itself"],
+["On a roundabout, traffic travels:", "Counterclockwise", "Clockwise", "Either direction", "Straight across"],
+["In a roundabout, signal right:", "When preparing to exit", "Only when entering", "The whole way around", "Never"],
+["In a two-lane roundabout, you should:", "Not change lanes inside it", "Change lanes to exit", "Stop to let others in", "Always use the right lane"],
+["When stopped in an intersection waiting to turn left, keep your wheels:", "Straight", "Turned left", "Turned right", "Turned fully either way"],
+["Turning right onto another road, stay within this distance of the curb:", "1 m", "2 m", "3 m", "10 cm"],
+["U-turns are prohibited in urban areas:", "Between intersections", "Only on highways", "Only at night", "Nowhere"],
+["At traffic lights, a U-turn is:", "Allowed only if a sign or signal permits it", "Always allowed", "Allowed on red", "Allowed after stopping"],
+["Outside urban areas, you may not U-turn near a hill crest where you can’t be seen within:", "150 m", "30 m", "60 m", "500 m"],
+["A two-way left turn lane is used:", "By traffic from both directions, only to turn left", "For passing", "For parking", "Only by buses"],
+["When merging, who has the right-of-way?", "Neither; merging is a shared responsibility", "The merging vehicle", "The faster vehicle", "The larger vehicle"],
+["If you miss a highway exit:", "Continue to the next exit", "Reverse on the shoulder", "Stop and wait", "Cross the median"],
+["The emergency stopping lane may be used:", "Only for urgent situations or vehicle problems", "For passing", "To let others pass you", "For exiting early"],
+["With ABS in an emergency, you should:", "Press firmly and do not pump the brake", "Pump the brake", "Release when it vibrates", "Use only the park brake"],
+["If your car hydroplanes:", "Ease off the gas, don’t brake, and steer where you want to go", "Brake hard", "Accelerate", "Turn sharply"],
+["If a tire goes flat while driving, first:", "Hold the wheel firmly and ease off the gas", "Brake hard", "Shift into park", "Pull the park brake"],
+["Place reflective triangles behind a disabled vehicle, spaced about:", "10 to 20 m apart", "1 to 2 m apart", "100 m apart", "500 m apart"],
+["If your brakes fail, you may carefully use the:", "Park brake and a lower gear", "Reverse gear", "Horn only", "Park position"],
+["Which road surfaces tend to freeze first?", "Bridge decks and overpasses", "Sunny straight roads", "Parking garages", "Gravel shoulders"],
+["On icy roads, cruise control should be:", "Off", "On, to keep speed steady", "Set below the limit", "Used only on hills"],
+["Stranded in winter with a safe vehicle, it is usually best to:", "Stay with the vehicle and keep it ventilated", "Walk for help", "Run the engine with windows sealed", "Sleep with the engine running"],
+["When a police car with flashing lights pulls you over, you should:", "Stop safely at the edge and stay in your vehicle", "Get out and walk to the officer", "Stop in your lane", "Drive to your home"],
+["If your vehicle stalls on railway tracks:", "Get everyone out and away immediately", "Stay and keep trying", "Push it while a train approaches", "Wait inside with hazards on"],
+["At a crossing with a gate that is rising:", "Wait until it is fully up and signals stop", "Drive under it", "Drive around it", "Honk and go"],
+["The minimum following distance for a motor home is:", "4 seconds", "1 second", "2 seconds", "10 seconds"],
+["When driving in rural areas, look ahead at least:", "20 to 25 seconds", "2 to 4 seconds", "5 to 8 seconds", "60 seconds"],
+["Check your rear view mirrors every:", "8 to 12 seconds", "1 minute", "30 to 45 seconds", "5 minutes"],
+["Using a hand-held phone while driving brings a fine and:", "3 demerit points", "No demerits", "6 demerit points", "7 demerit points"],
+["A child safety seat is required for a child:", "Under 6 years and 18 kg or less", "Under 2 years only", "Under 12 years", "Over 40 kg"],
+["Passengers who must be secured by the driver’s responsibility are:", "Under 16", "Under 6", "Under 12", "All adults"],
+["If a load extends 1.5 m or more past the rear in daytime, attach:", "A red flag", "A white light", "A green flag", "Nothing"],
+["In a residential area, do not disturb residents with your vehicle between:", "10 p.m. and 7 a.m.", "8 p.m. and 6 a.m.", "Midnight and 5 a.m.", "11 p.m. and 9 a.m."],
+["May a passenger ride in the open box of a pickup?", "No", "Yes, if seated", "Yes, under 50 km/h", "Yes, adults only"],
+["While fuelling, you should:", "Turn the engine off and stay by the nozzle", "Use your phone", "Prop the nozzle open", "Leave the engine idling"],
+["Which wastes fuel?", "Under-inflated tires", "Steady speed", "Gentle acceleration", "Removing extra weight"],
+["Cyclists under this age must wear a helmet:", "18", "12", "16", "21"],
+["A pedestrian with a white cane or guide dog may be:", "Visually impaired", "A flag person", "Jaywalking", "A crossing guard"],
+["When stopping for a pedestrian at a crosswalk, stop back about:", "2 to 3 car lengths", "At the pedestrian’s feet", "On the crosswalk", "10 car lengths"],
+["A motorcycle riding in the left part of its lane is:", "Often doing so to be more visible", "Always turning left", "Breaking the law", "Inviting you to share the lane"],
+["You are too close behind a large truck if you cannot see:", "Both of its side mirrors", "Its licence plate", "Its roof", "The sky"],
+["A log truck’s load may extend behind it as far as:", "9 m", "1 m", "3 m", "30 m"],
+["Safety chains on a ball-and-socket hitch should be:", "Crossed under the trailer tongue", "Left loose on one side", "Tied to the bumper only", "Optional"],
+["The path trailer wheels take inside the tow vehicle’s path is called:", "Off-tracking", "Fishtailing", "Hydroplaning", "Jackknifing"],
+["When backing a trailer, to make it go right, first turn the wheel:", "Left", "Right", "Do not turn it", "Fully right"],
+["If a trailer is wider than your vehicle, you must use:", "Extension mirrors", "High beams", "Hazard lights", "A second driver"],
 ["Outside a city, town, or village, the default speed limit on a primary highway is:", "100 km/h", "90 km/h", "110 km/h", "80 km/h"],
 ["When backing a passenger vehicle to the left, the safest method is to:", "Look over the left shoulder and glance forward occasionally", "Use only mirrors and avoid shoulder checks", "Look over the right shoulder the whole time", "Back up quickly to reduce time in reverse"],
 ["A green right-turn arrow shown with a red light means the driver may:", "Proceed right in the arrow direction when safe, without stopping", "Go straight through the intersection", "Turn left without stopping", "Stop and wait for a full green light"],
@@ -120,26 +209,36 @@ const PICS={
 PICS["A flashing red traffic light requires a driver to:"]=PICS["At this flashing light you must:"];
 PICS["A large X painted on the pavement warns of a:"]=PICS["This sign marks:"];
 PICS["A flashing yellow traffic light means:"]=PICS["This flashing light means:"];
-// First matching pattern picks the icon for questions without a drawing
-const ICONS=[[/school bus/,'🚌'],[/school zone|playground/i,'🚸'],[/emergency vehicle/,'🚑'],[/railway/,'🚂'],[/funeral/,'🚘🚘🚘'],[/log truck|large truck/,'🚛'],[/slow-moving|slower vehicle/,'🚜'],[/Construction/,'🚧'],[/fire hydrant/,'🧯'],[/disability/,'♿'],[/park/i,'🅿️'],[/pedestrian|crosswalk/,'🚶'],[/Seat belts|passengers|head restraint/,'💺'],[/medical/,'🩺'],[/Police|collision/,'🚓💥'],[/demerit|suspended/,'📋'],[/may not drive|Nighttime|headlights|At night/,'🌙'],[/fog/,'🌫️'],[/skid|tires/,'🛞'],[/brak|stop, the/i,'🛑'],[/revers|backing/i,'↩️'],[/left/i,'⬅️'],[/right/i,'➡️'],[/circle|T intersection|uncontrolled/i,'🔄'],[/follow|stopped behind|pass you/i,'🚗🚙'],[/yellow line|white line/,'🛣️'],[/\b(green|yellow|red)\b/i,'🚦'],[/speed|scanning/i,'⏱️'],[/highway|lane|road|hill/i,'🛣️'],[/./,'🚗']];
-const pic=q=>PICS[q]||`<div class="icon" aria-hidden="true">${ICONS.find(x=>x[0].test(q))[1]}</div>`;
-PICS['When approaching a yield sign, you must:']=PICS['What does this sign mean? (B)'];
+const pic=q=>PICS[q]||'';
+const CH={1:'Licensing information',2:'Traffic control',3:'The basics of driving',4:'Intersections and turns',5:'Highways and freeways',6:'Emergencies and challenging conditions',7:'Responsible driving',8:'Sharing the road',9:'Driving within the law',10:'Towing a trailer'};
+// First match wins: [chapter, words found in the question]
+const RULES=[[10,/trailer|tow vehicle/i],[9,/demerit|suspended|suspension|roadside sanction|alcohol|defensive driving|impair/i],[8,/school bus|pedestrian|crosswalk for|cycl|motorcycle|large truck|log truck|train|railway (crossing|stop|tracks)|crossing with|funeral|slow-moving vehicle sign/i],[6,/emergency|skid|brakes fail|hydroplan|tire goes|disabled vehicle|winter|icy|freeze|fog|police|collision|animal|right tires|with ABS|dim headlights|headlights|cruise|flashing green lights|amber and red/i],[1,/licen[cs]e|Class [57]|GDL|resident|knowledge test|road test|register|medical|Condition code|supervisor|may not drive/i],[5,/merg|exit|weave|acceleration|deceleration|passing lane|slower vehicle|highway curve|top of a hill|pass you|right-of-way\?/i],[7,/scan|look ahead|ahead at least|mirrors|following|stopped behind|2-second|distract|phone|child|passengers|fuel|load|disturb|pickup|motor home/i],[4,/roundabout|circle|intersection|U-turn|turn(ing)? (left|right) (from|onto)|left turn lane|Dual turns|yield sign|stop sign with|left-turning|waiting to turn/i],[3,/park|revers|backing|steering|reaction|stopping distance|brak|head restraint|seat belt|Shoulder check|signal light|disability|hydrant|no stop line/i],[2,/./]];
+const chapter=q=>RULES.find(r=>r[1].test(q))[0];
+let practising=false,missed=[];
+try{missed=JSON.parse(localStorage.getItem('class7-missed'))||[]}catch(e){}
+function remember(q,ok){missed=missed.filter(m=>m!==q);if(!ok)missed.push(q);try{localStorage.setItem('class7-missed',JSON.stringify(missed))}catch(e){}}
 const app=document.getElementById('app');let qs,i,picks;
 const mix=a=>{a=[...a];for(let j=a.length-1;j>0;j--){const k=Math.random()*(j+1)|0;[a[j],a[k]]=[a[k],a[j]]}return a};
-function start(){qs=mix(BANK).slice(0,30).map(([q,c,...w])=>({q,c,o:mix([c,...w])}));i=0;picks=[];show()}
+const run=rows=>{qs=rows.map(([q,c,...w])=>({q,c,o:mix([c,...w])}));i=0;picks=[];show()};
+function start(){practising=false;run(mix(BANK).slice(0,30))}
+const wrongIn=n=>BANK.filter(r=>missed.includes(r[0])&&chapter(r[0])===n);
+function practise(n){practising=true;run(mix(wrongIn(n)));scrollTo(0,0)}
+function home(){app.innerHTML='<h2>30 questions, 25 correct to pass</h2><p>You’ll see if you’re right after each question. These are practice questions, not the real exam questions.</p><button onclick="start()">Start test</button> <button onclick="review()">My mistakes by chapter</button>'}
+function review(){const list=Object.keys(CH).map(n=>[+n,wrongIn(+n).length]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]);
+app.innerHTML='<h2>My mistakes by chapter</h2>'+(list.length?'<p>Most missed first. A question leaves the list once you get it right.</p>'+list.map(([n,c])=>`<p><button onclick="practise(${n})">Practise</button> Chapter ${n}: ${CH[n]} (${c} wrong)</p>`).join(''):'<p>Nothing here yet. Take a test and the questions you miss will show up.</p>')+'<button onclick="home()">Back to start</button>';scrollTo(0,0)}
 function show(){const x=qs[i];
 app.innerHTML=`<p>Question ${i+1} of ${qs.length}</p><div class="qbox"><h2>${x.q.replace(/ \([AB]\)$/,'')}</h2></div><div class="mid"><div>${x.o.map((o,n)=>`<label><input type="radio" name="a" value="${n}"> ${'ABCD'[n]}. ${o}</label>`).join('')}</div><div class="pic">${pic(x.q)}</div></div><p id="msg" role="status"></p><p id="tally"></p><button id="next" disabled>${i<qs.length-1?'Next question':'Finish test'}</button>`;
 const b=document.getElementById('next');
 const tally=()=>{const r=picks.filter((a,n)=>a===qs[n].c).length;document.getElementById('tally').innerHTML=`<span class="good">Correct: ${r}</span><span class="bad">Incorrect: ${picks.length-r}</span>`};tally();
-app.querySelectorAll('input').forEach(r=>r.onchange=()=>{picks[i]=x.o[r.value];const ok=picks[i]===x.c;
+app.querySelectorAll('input').forEach(r=>r.onchange=()=>{picks[i]=x.o[r.value];const ok=picks[i]===x.c;remember(x.q,ok);
 app.querySelectorAll('input').forEach(n=>{n.disabled=true;if(x.o[n.value]===x.c)n.parentElement.classList.add('right');else if(n===r)n.parentElement.classList.add('wrong')});
 const m=document.getElementById('msg');m.className=ok?'good':'bad';m.textContent=ok?'✓ Correct':'✗ Wrong. The correct answer is in green.';tally();b.disabled=false;
 const right=picks.filter((a,n)=>a===qs[n].c).length;
-if(right>=25||picks.length-right>=6){b.hidden=true;setTimeout(()=>{finish();scrollTo(0,0)},1200)}});
+if(!practising&&(right>=25||picks.length-right>=6)){b.hidden=true;setTimeout(()=>{finish();scrollTo(0,0)},1200)}});
 b.onclick=()=>{++i<qs.length?show():finish();scrollTo(0,0)}}
 function finish(){const s=qs.filter((x,n)=>picks[n]===x.c).length,p=s>=25;
-app.innerHTML=`<h2 class="${p?'good':'bad'}">${p?'Passed':'Not passed'}: ${s} right, ${picks.length-s} wrong</h2><p>The test ends at 25 right (pass) or 6 wrong (fail).</p><button onclick="start()">Take another test</button>`+qs.slice(0,picks.length).map((x,n)=>`<hr><p>${n+1}. ${x.q.replace(/ \([AB]\)$/,'')}</p><div class="small">${pic(x.q)}</div><p class="${picks[n]===x.c?'good':'bad'}">Your answer: ${picks[n]}</p>${picks[n]===x.c?'':`<p>Correct answer: ${x.c}</p>`}`).join('')}
-app.innerHTML='<h2>30 questions, 25 correct to pass</h2><p>You’ll see if you’re right after each question. These are practice questions, not the real exam questions.</p><button onclick="start()">Start test</button>';
+app.innerHTML=(practising?`<h2>Practice done: ${s} right, ${picks.length-s} wrong</h2>`:`<h2 class="${p?'good':'bad'}">${p?'Passed':'Not passed'}: ${s} right, ${picks.length-s} wrong</h2><p>The test ends at 25 right (pass) or 6 wrong (fail).</p>`)+`<button onclick="start()">Take another test</button> <button onclick="review()">My mistakes by chapter</button>`+qs.slice(0,picks.length).map((x,n)=>`<hr><p>${n+1}. ${x.q.replace(/ \([AB]\)$/,'')}</p><div class="small">${pic(x.q)}</div><p class="${picks[n]===x.c?'good':'bad'}">Your answer: ${picks[n]}</p>${picks[n]===x.c?'':`<p>Correct answer: ${x.c}</p>`}`).join('')}
+home();
 </script>
 </body>
 </html>
