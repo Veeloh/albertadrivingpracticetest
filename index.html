@@ -11,7 +11,7 @@ header{background:#18794e;color:#fff;padding:14px 20px;font-weight:bold}
 main{max-width:720px;margin:24px auto;padding:24px;background:var(--card);border:1px solid var(--line)}
 h2{font-size:1.15rem}label{display:block;border:2px solid var(--line);padding:12px;margin:10px 0;cursor:pointer}
 label.right{border-color:var(--good);background:#18794e;color:#fff}label.wrong{border-color:#b42318;background:#b42318;color:#fff}
-button{font:inherit;background:var(--blue);color:#fff;border:0;padding:12px 24px;cursor:pointer}button:disabled{opacity:.4}
+button{font:inherit;background:var(--blue);color:#fff;border:0;padding:12px 24px;cursor:pointer}button:disabled{opacity:.4}#skip{background:#fff;color:var(--blue);border:2px solid var(--blue);padding:10px 22px;margin-left:8px}#skip[hidden]{display:none}
 .icon{font-size:4.5rem;text-align:center;line-height:1.3}.small{width:90px}.small .icon{font-size:2rem}.photo{display:block;width:100%;max-height:240px;object-fit:contain}.qbox{border:2px solid var(--line);padding:16px;margin:8px 0}.qbox h2{margin:0}
 .mid{display:grid;grid-template-columns:3fr 2fr;gap:20px;align-items:center}
 .pic:not(:empty){border:2px solid var(--line);background:#eaf6ee;padding:16px}.pic svg{display:block;width:100%;max-height:220px}
@@ -217,28 +217,29 @@ const chapter=q=>RULES.find(r=>r[1].test(q))[0];
 let practising=false,missed=[];
 try{missed=JSON.parse(localStorage.getItem('class7-missed'))||[]}catch(e){}
 function remember(q,ok){missed=missed.filter(m=>m!==q);if(!ok)missed.push(q);try{localStorage.setItem('class7-missed',JSON.stringify(missed))}catch(e){}}
-const app=document.getElementById('app');let qs,i,picks;
+const app=document.getElementById('app');let qs,i,picks,queue;
 const mix=a=>{a=[...a];for(let j=a.length-1;j>0;j--){const k=Math.random()*(j+1)|0;[a[j],a[k]]=[a[k],a[j]]}return a};
-const run=rows=>{qs=rows.map(([q,c,...w])=>({q,c,o:mix([c,...w])}));i=0;picks=[];show()};
+const run=rows=>{qs=rows.map(([q,c,...w])=>({q,c,o:mix([c,...w])}));picks=[];queue=qs.map((x,n)=>n);show()};
 function start(){practising=false;run(mix(BANK).slice(0,30))}
 const wrongIn=n=>BANK.filter(r=>missed.includes(r[0])&&chapter(r[0])===n);
 function practise(n){practising=true;run(mix(wrongIn(n)));scrollTo(0,0)}
 function home(){app.innerHTML='<h2>30 questions, 25 correct to pass</h2><p>You’ll see if you’re right after each question. These are practice questions, not the real exam questions.</p><button onclick="start()">Start test</button> <button onclick="review()">My mistakes by chapter</button>'}
 function review(){const list=Object.keys(CH).map(n=>[+n,wrongIn(+n).length]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]);
 app.innerHTML='<h2>My mistakes by chapter</h2>'+(list.length?'<p>Most missed first. A question leaves the list once you get it right.</p>'+list.map(([n,c])=>`<p><button onclick="practise(${n})">Practise</button> Chapter ${n}: ${CH[n]} (${c} wrong)</p>`).join(''):'<p>Nothing here yet. Take a test and the questions you miss will show up.</p>')+'<button onclick="home()">Back to start</button>';scrollTo(0,0)}
-function show(){const x=qs[i];
-app.innerHTML=`<p>Question ${i+1} of ${qs.length}</p><div class="qbox"><h2>${x.q.replace(/ \([AB]\)$/,'')}</h2></div><div class="mid"><div>${x.o.map((o,n)=>`<label><input type="radio" name="a" value="${n}"> ${'ABCD'[n]}. ${o}</label>`).join('')}</div><div class="pic">${pic(x.q)}</div></div><p id="msg" role="status"></p><p id="tally"></p><button id="next" disabled>${i<qs.length-1?'Next question':'Finish test'}</button> <button id="skip" ${picks.slice(i+1).every(a=>a!==undefined)?'disabled':''}>Skip question</button>`;
-const b=document.getElementById('next');
-const tally=()=>{const right=picks.filter((a,n)=>a!==undefined&&a===qs[n].c).length;const answered=picks.filter(a=>a!==undefined).length;document.getElementById('tally').innerHTML=`<span class="good">Correct: ${right}</span><span class="bad">Incorrect: ${answered-right}</span>`};tally();
-document.getElementById('skip').onclick=()=>{const skipped=qs.splice(i,1)[0];qs.push(skipped);picks.splice(i,1);picks.push(undefined);show()};
-app.querySelectorAll('input').forEach(r=>r.onchange=()=>{picks[i]=x.o[r.value];const ok=picks[i]===x.c;remember(x.q,ok);
+const answered=()=>Object.keys(picks).length;
+function show(){i=queue[0];const x=qs[i];
+app.innerHTML=`<p>Question ${i+1} of ${qs.length}</p><div class="qbox"><h2>${x.q.replace(/ \([AB]\)$/,'')}</h2></div><div class="mid"><div>${x.o.map((o,n)=>`<label><input type="radio" name="a" value="${n}"> ${'ABCD'[n]}. ${o}</label>`).join('')}</div><div class="pic">${pic(x.q)}</div></div><p id="msg" role="status"></p><p id="tally"></p><button id="next" disabled>${queue.length>1?'Next question':'Finish test'}</button>${queue.length>1?'<button id="skip">Skip question</button>':''}`;
+const b=document.getElementById('next'),skip=document.getElementById('skip');
+if(skip)skip.onclick=()=>{queue.push(queue.shift());show();scrollTo(0,0)};
+const tally=()=>{const r=picks.filter((a,n)=>a===qs[n].c).length;document.getElementById('tally').innerHTML=`<span class="good">Correct: ${r}</span><span class="bad">Incorrect: ${answered()-r}</span>`};tally();
+app.querySelectorAll('input').forEach(r=>r.onchange=()=>{picks[i]=x.o[r.value];const ok=picks[i]===x.c;remember(x.q,ok);if(skip)skip.hidden=true;
 app.querySelectorAll('input').forEach(n=>{n.disabled=true;if(x.o[n.value]===x.c)n.parentElement.classList.add('right');else if(n===r)n.parentElement.classList.add('wrong')});
 const m=document.getElementById('msg');m.className=ok?'good':'bad';m.textContent=ok?'✓ Correct':'✗ Wrong. The correct answer is in green.';tally();b.disabled=false;
-const right=picks.filter((a,n)=>a!==undefined&&a===qs[n].c).length;const answered=picks.filter(a=>a!==undefined).length;
-if(!practising&&(right>=25||answered-right>=6)){b.hidden=true;document.getElementById('skip').hidden=true;setTimeout(()=>{finish();scrollTo(0,0)},1200)}});
-b.onclick=()=>{++i<qs.length?show():finish();scrollTo(0,0)}}
-function finish(){const answered=qs.map((x,n)=>({x,n})).filter(v=>picks[v.n]!==undefined);const s=answered.filter(v=>picks[v.n]===v.x.c).length,p=s>=25,wrong=answered.length-s;
-app.innerHTML=(practising?`<h2>Practice done: ${s} right, ${wrong} wrong</h2>`:`<h2 class="${p?'good':'bad'}">${p?'Passed':'Not passed'}: ${s} right, ${wrong} wrong</h2><p>The test ends at 25 right (pass) or 6 wrong (fail).</p>`)+`<button onclick="start()">Take another test</button> <button onclick="review()">My mistakes by chapter</button>`+answered.map((v,n)=>{const x=v.x;return `<hr><p>${n+1}. ${x.q.replace(/ \([AB]\)$/,'')}</p><div class="small">${pic(x.q)}</div><p class="${picks[v.n]===x.c?'good':'bad'}">Your answer: ${picks[v.n]}</p>${picks[v.n]===x.c?'':`<p>Correct answer: ${x.c}</p>`}`}).join('')}
+const right=picks.filter((a,n)=>a===qs[n].c).length;
+if(!practising&&(right>=25||answered()-right>=6)){b.hidden=true;setTimeout(()=>{finish();scrollTo(0,0)},1200)}});
+b.onclick=()=>{queue.shift();queue.length?show():finish();scrollTo(0,0)}}
+function finish(){const s=qs.filter((x,n)=>picks[n]===x.c).length,p=s>=25;
+app.innerHTML=(practising?`<h2>Practice done: ${s} right, ${answered()-s} wrong</h2>`:`<h2 class="${p?'good':'bad'}">${p?'Passed':'Not passed'}: ${s} right, ${answered()-s} wrong</h2><p>The test ends at 25 right (pass) or 6 wrong (fail).</p>`)+`<button onclick="start()">Take another test</button> <button onclick="review()">My mistakes by chapter</button>`+qs.map((x,n)=>picks[n]===undefined?'':`<hr><p>${n+1}. ${x.q.replace(/ \([AB]\)$/,'')}</p><div class="small">${pic(x.q)}</div><p class="${picks[n]===x.c?'good':'bad'}">Your answer: ${picks[n]}</p>${picks[n]===x.c?'':`<p>Correct answer: ${x.c}</p>`}`).join('')}
 home();
 </script>
 </body>
