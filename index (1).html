@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alberta Class 7 practice test</title>
+<style>
+:root{--bg:#fff;--card:#fff;--ink:#16251c;--line:#8fc7a3;--blue:#18794e;--good:#18794e;--bad:#b42318;color-scheme:light}
+*{box-sizing:border-box}body{margin:0;font:18px/1.5 Verdana,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:#18794e;color:#fff;padding:14px 20px;font-weight:bold}
+main{max-width:720px;margin:24px auto;padding:24px;background:var(--card);border:1px solid var(--line)}
+h2{font-size:1.15rem}label{display:block;border:2px solid var(--line);padding:12px;margin:10px 0;cursor:pointer}
+label.right{border-color:var(--good);background:#18794e;color:#fff}label.wrong{border-color:#b42318;background:#b42318;color:#fff}
+button{font:inherit;background:var(--blue);color:#fff;border:0;padding:12px 24px;cursor:pointer}button:disabled{opacity:.4}
+.icon{font-size:4.5rem;text-align:center;line-height:1.3}.small{width:90px}.small .icon{font-size:2rem}.qbox{border:2px solid var(--line);padding:16px;margin:8px 0}.qbox h2{margin:0}
+.mid{display:grid;grid-template-columns:3fr 2fr;gap:20px;align-items:center}
+.pic:not(:empty){border:2px solid var(--line);background:#eaf6ee;padding:16px}.pic svg{display:block;width:100%;max-height:220px}
+.flash{animation:f 1s steps(2,start) infinite}@keyframes f{to{visibility:hidden}}@media(prefers-reduced-motion:reduce){.flash{animation:none}}
+#tally{display:flex;justify-content:space-between;border-top:2px solid var(--line);padding-top:12px}
+@media(max-width:600px){.mid{grid-template-columns:1fr}.pic{order:-1}}
+.good{color:var(--good)}.bad{color:var(--bad)}
+</style>
+</head>
+<body>
+<header>Class 7 knowledge practice test (unofficial)</header>
+<main id="app"></main>
+<script>
+// Format: [question, CORRECT answer, wrong, wrong, wrong]
+const BANK=[
+["Outside a city, town, or village, the default speed limit on a primary highway is:", "100 km/h", "90 km/h", "110 km/h", "80 km/h"],
+["When backing a passenger vehicle to the left, the safest method is to:", "Look over the left shoulder and glance forward occasionally", "Use only mirrors and avoid shoulder checks", "Look over the right shoulder the whole time", "Back up quickly to reduce time in reverse"],
+["A green right-turn arrow shown with a red light means the driver may:", "Proceed right in the arrow direction when safe, without stopping", "Go straight through the intersection", "Turn left without stopping", "Stop and wait for a full green light"],
+["A fully licensed Alberta driver is suspended after accumulating:", "15 demerit points", "8 demerit points", "12 demerit points", "5 demerit points"],
+["After passing a large truck on a two-way highway, a driver should:", "Leave extra room before moving back in", "Return as soon as the truck bumper is cleared", "Return when the truck flashes headlights", "Return when the truck disappears from one mirror"],
+["Before turning right on a red light, a driver should:", "Stop, check for a prohibition sign, yield, then turn when safe", "Proceed if the road looks clear, without stopping", "Sound the horn and continue", "Only look left before turning"],
+["A sign with a black diamond inside a green circle marks a:", "Dangerous goods route", "Bus-only lane", "Truck route only", "Slow-moving vehicle route"],
+["A single solid white line between lanes in an urban area generally means:", "Lane changes are not allowed", "Traffic moves in opposite directions", "Passing is required on the left", "The right lane is faster"],
+["Shoulder checking means:", "Checking the blind spot before moving", "Looking only in the rear-view mirror", "Glancing at the dashboard", "Checking both mirrors without turning your head"],
+["Over-driving your headlights means:", "Driving so fast you cannot stop within the visible distance", "Using low beams for too long", "Having headlights aimed too high", "Driving with old bulbs"],
+["Using the 2-second following rule is considered:", "Accurate at any speed under normal conditions", "Useful only in cities", "Only for winter roads", "Not useful above 80 km/h"],
+["A flashing red traffic light requires a driver to:", "Stop and proceed only when safe", "Slow down and continue", "Wait for green no matter what", "Follow the vehicle ahead"],
+["Drivers must ensure passengers under this age are properly restrained:", "16", "18", "21", "14"],
+["When parallel parking, wheels nearest the curb must be within:", "50 cm", "30 cm", "10 cm", "80 cm"],
+["Who must report a medical condition that could affect safe driving?", "The driver", "The doctor only", "The employer", "The insurer"],
+["A large X painted on the pavement warns of a:", "Railway crossing ahead", "Lane ending ahead", "Construction detour", "Wildlife crossing"],
+["Police must be notified of a collision when combined damage is at least:",new Date()<new Date(2027,0,1)?"$5,000":"$6,000","$500","$1,000","$2,000"],
+["When stopped behind another vehicle, leave enough room to:", "See the full rear tires of the vehicle ahead and move out without reversing", "Touch the curb if needed", "Use only the two-second rule", "Stay exactly one metre back"],
+["If someone is following too closely behind you, the best response is to:", "Slow gradually and let them pass when possible", "Brake hard", "Speed up above the limit", "Turn on hazard lights immediately"],
+["To recover from a skid, drivers should usually:", "Steer where they want the front of the vehicle to go", "Brake firmly and hold the wheel straight", "Accelerate and turn away from the skid", "Shift into neutral"],
+["A slow-moving vehicle sign is required for vehicles that normally travel under:", "40 km/h", "50 km/h", "60 km/h", "70 km/h"],
+["At a steady green light, a left-turning driver must:", "Yield if crossing the path of oncoming traffic", "Assume oncoming traffic will stop", "Take priority over pedestrians", "Always enter the intersection quickly"],
+["A weave zone is an area where:", "Entrance and exit traffic cross paths closely", "Trucks may park in emergencies", "Road curves repeatedly", "Backing up is allowed"],
+["A road test may be refused when the vehicle is:", "Mechanically unsafe", "A rental vehicle", "Registered on a farm", "Able to seat more than seven"],
+["Is speeding allowed while passing another vehicle?", "No, never", "Yes, by 10 km/h", "Yes, on highways only", "Only if traffic is light"],
+["Construction zone speed limits must be obeyed:", "At all times", "Only when workers are visible", "Only during the day", "Only near flag persons"],
+["Threshold braking in a vehicle without ABS means:", "Apply firm braking just before wheel lockup", "Lock the wheels completely", "Pump the brakes rapidly", "Use the parking brake"],
+["When an emergency vehicle approaches on a two-way road, drivers must:", "Move right and stop", "Continue slowly", "Stop only if signaled", "Turn on hazard lights and keep going"],
+["For a smooth normal stop, the brake technique is to:", "Brake, ease off slightly near the end, then finish the stop", "Press harder until lockup", "Pump the pedal continuously", "Shift to neutral first"],
+["Seat belts in Alberta must be worn:", "Properly at all times", "Only on highways", "Only in urban areas", "Only by front-seat passengers"],
+["Drivers entering a traffic circle must yield to:", "Vehicles already in the circle", "Vehicles on the right only", "Pedestrians only", "The largest vehicle"],
+["A deceleration lane is used to:", "Reduce speed before exiting a highway", "Enter a highway", "Pass slower traffic", "Stop for emergencies"],
+["Turning left from a two-way road onto a one-way road, enter:", "The lane nearest the left curb", "The far right lane", "Any open lane", "The centre lane only"],
+["At an uncontrolled T intersection reached at the same time, the vehicle on the left must:", "Yield to the vehicle on the right", "Proceed first", "Always stop for 5 seconds", "Sound the horn"],
+["To reverse in a straight line, many handbooks recommend placing your left hand:", "At the top of the wheel while looking over the right shoulder", "At the bottom of the wheel", "On the gear lever", "At the centre spoke only"],
+["An acceleration lane is for:", "Vehicles entering the highway and building speed", "Parking on steep hills", "Passing in urban areas", "Stopping before merging"],
+["A Class 7 learner may not drive between:", "Midnight and 5 a.m.", "10 p.m. and 6 a.m.", "Midnight and 7 a.m.", "9 a.m. and 5 p.m."],
+["A flashing yellow traffic light means:", "Proceed with caution", "Stop fully first", "Prepare for a green light", "Yield only to trucks"],
+["Unless otherwise posted, school zone times on school days are:", "8:00-9:30, 11:30-1:30, and 3:00-4:30", "8:00-4:30 only", "Sunrise to sunset", "8:30 to one hour after sunset"],
+["If a vehicle is merging from an acceleration lane to your right, you should:", "Move left if safe, or adjust speed", "Speed up to close the gap", "Stop in your lane", "Ignore them because they must yield"],
+["When parked uphill on a two-way road with a curb, front wheels should point:", "Left", "Straight ahead", "Right", "Parallel to the curb"],
+["When a stopped school bus has alternating red lights flashing, drivers behind must:", "Stop and wait until the lights stop flashing", "Pass carefully at 30 km/h", "Proceed if no children are visible", "Move left and continue"],
+["In urban driving, scanning ahead about this far is recommended:", "12 to 15 seconds", "1 to 6 seconds", "20 to 30 seconds", "25 to 30 seconds"],
+["Approaching the top of a hill on a two-lane highway, drivers should:", "Stay to the right part of the lane", "Keep near the centre line", "Increase speed", "Flash headlights"],
+["Playground zones are generally in effect:", "8:30 a.m. to one hour after sunset", "Only after school hours", "8:00 a.m. to 8:00 p.m.", "Only in daylight until 11 p.m."],
+["Most skids are caused by:", "Driver error", "Bad brakes", "Bad tires", "Snow alone"],
+["The minimum distance for parking from a stop sign is:", "5 m", "3 m", "1.5 m", "10 m"],
+["Parking in a disability space is allowed only when:", "The vehicle displays the proper placard or plate", "The driver remains in the car", "Other spaces are full", "Stopping less than 5 minutes"],
+["At night, dim headlights when following another vehicle within:", "150 m", "60 m", "100 m", "300 m"],
+["Dual turns are allowed only when:", "Indicated by signs or pavement markings", "Turning from any multi-lane road", "Traffic is light", "A police officer is present"],
+["A Class 7 learner is suspended at:", "8 demerits", "7 demerits", "12 demerits", "15 demerits"],
+["A posted speed limit is the:", "Maximum speed in favorable conditions", "Required speed in all conditions", "Minimum lawful speed", "Maximum only when passing"],
+["An uncontrolled intersection has:", "No traffic lights or traffic signs", "Signals but no signs", "Stop signs only", "Yield signs only"],
+["In fog, smoke, or falling snow, use:", "Low beams", "High beams", "Parking lights only", "Daytime running lights only"],
+["A right turn on a red light is permitted after a full stop when:", "There is no sign prohibiting it and it is safe", "The light is flashing", "You are in a hurry", "There are no vehicles, even if pedestrians are present"],
+["When a vehicle stops for a pedestrian at a crossing, traffic approaching from behind:", "Must not pass the stopped vehicle", "May pass if careful", "May pass on the left shoulder", "May pass when honking"],
+["The centre of a head restraint should be adjusted to:", "Top of the ears", "Top of the head", "Shoulder height", "Neck height"],
+["A slower vehicle seeing a passing lane ahead should:", "Move right when safe", "Stay left to block passers", "Speed up", "Stop on the shoulder"],
+["Amber flashing lights on a school bus mean:", "Prepare to stop because red lights may follow", "Stop immediately", "Pass quickly before it stops", "The bus is near a railway crossing"],
+["Nighttime in the handbook is defined as:", "1 hour after sunset to 1 hour before sunrise", "Sunset to sunrise", "1 hour before sunset to 1 hour after sunrise", "7 p.m. to 7 a.m."],
+["A vehicle leaving a parking lot onto a roadway must:", "Come to a complete stop", "Stop only if a stop sign is posted", "Yield without stopping", "Stop only for pedestrians"],
+["At a railway crossing with flashing red lights and a bell, drivers must:", "Stop at least 5 m from the nearest rail until safe", "Proceed if the train seems far away", "Drive through without shifting gears", "Cross before the gate lowers completely"],
+["The best way through a highway curve is to:", "Reduce speed before the curve and gently accelerate through", "Brake hard in the curve", "Accelerate before entering the curve", "Stay near the centre line"],
+["Why is it dangerous to pass a loaded log truck while it turns?", "The log overhang can sweep across lanes", "The driver may be distracted", "It is always illegal", "The truck cannot signal"],
+["At a funeral procession crossing an intersection, other drivers should:", "Yield and avoid breaking through the procession", "Proceed between vehicles if there is room", "Use the horn to warn them", "Pass on the right"],
+["If your right tires leave the pavement, you should:", "Ease off the gas and return gradually when controlled", "Brake hard and yank left", "Accelerate and steer sharply back", "Stop on the shoulder immediately"],
+["When angle parking, the front wheel must be within:", "50 cm of the curb", "75 cm of the curb", "100 cm of the curb", "25 cm of the curb"],
+["At a crosswalk, a pedestrian standing with an arm pointed across means drivers must:", "Stop and yield", "Continue if the person has not stepped out", "Slow to 20 km/h", "Offer assistance only"],
+["A steady yellow light means:", "Stop unless a safe stop cannot be made", "Speed up to clear the intersection", "Proceed because green is next", "Yield only to the right"],
+["A broken yellow line beside a solid yellow line means:", "Passing is allowed if the broken line is on your side", "Passing is never allowed", "Passing is allowed from both directions", "The road is narrowing"],
+["At 9:00 a.m. on a school day in a rural school zone, the maximum speed is typically:", "30 km/h", "50 km/h", "40 km/h", "20 km/h"],
+["On a two-lane highway, passing traffic moving the same direction should normally be done:", "On the left when safe", "On the right", "On the shoulder", "Only at intersections"],
+["The minimum parking distance from a fire hydrant is:", "5 m", "2 m", "3 m", "4 m"],
+["If another vehicle is trying to pass you on a two-way road, you should:", "Move slightly right within your lane", "Move left to help them", "Brake immediately", "Signal right and enter the parking lane"],
+["When approaching a yield sign, you must:", "Yield to traffic and pedestrians not facing the sign", "Always stop fully", "Expect others to yield to you", "Honk before entering"]
+];
+const poly=(p,f,k)=>`<polygon points="${p}" fill="${f}" stroke="${k}" stroke-width="5"/>`;
+const svg=(b,l)=>`<svg viewBox="0 0 100 100" role="img" aria-label="${l}">${b}</svg>`;
+const light=c=>svg(`<rect x="28" y="8" width="44" height="84" rx="8" fill="#222"/><circle class="flash" cx="50" cy="50" r="17" fill="${c}"/>`,'Flashing traffic light');
+const dia='50,4 96,50 50,96 4,50';
+const PICS={
+"What does this sign mean? (A)":svg(poly('30,4 70,4 96,30 96,70 70,96 30,96 4,70 4,30','#c4161c','#fff')+'<text x="50" y="61" text-anchor="middle" font-size="28" font-weight="bold" fill="#fff">STOP</text>','Road sign'),
+"What does this sign mean? (B)":svg(poly('6,12 94,12 50,90','#fff','#c4161c'),'Road sign'),
+"What do signs of this shape and colour usually do?":svg(poly(dia,'#ffcd00','#000'),'Road sign'),
+"What do signs of this colour indicate?":svg(poly(dia,'#f58220','#000'),'Road sign'),
+"A sign of this shape indicates:":svg(poly('50,4 94,40 94,94 6,94 6,40','#c6e82c','#000'),'Road sign'),
+"This sign marks:":svg('<path d="M12 22L88 78M88 22L12 78" stroke="#c4161c" stroke-width="20"/><path d="M14 23.5L86 76.5M86 23.5L14 76.5" stroke="#fff" stroke-width="13"/>','Road sign'),
+"At this flashing light you must:":light('#ff2b20'),
+"This flashing light means:":light('#ffc400'),
+"In Alberta, what does this flashing light mean?":light('#19d36b')};
+PICS["A flashing red traffic light requires a driver to:"]=PICS["At this flashing light you must:"];
+PICS["A large X painted on the pavement warns of a:"]=PICS["This sign marks:"];
+PICS["A flashing yellow traffic light means:"]=PICS["This flashing light means:"];
+// First matching pattern picks the icon for questions without a drawing
+const ICONS=[[/school bus/,'🚌'],[/school zone|playground/i,'🚸'],[/emergency vehicle/,'🚑'],[/railway/,'🚂'],[/funeral/,'🚘🚘🚘'],[/log truck|large truck/,'🚛'],[/slow-moving|slower vehicle/,'🚜'],[/Construction/,'🚧'],[/fire hydrant/,'🧯'],[/disability/,'♿'],[/park/i,'🅿️'],[/pedestrian|crosswalk/,'🚶'],[/Seat belts|passengers|head restraint/,'💺'],[/medical/,'🩺'],[/Police|collision/,'🚓💥'],[/demerit|suspended/,'📋'],[/may not drive|Nighttime|headlights|At night/,'🌙'],[/fog/,'🌫️'],[/skid|tires/,'🛞'],[/brak|stop, the/i,'🛑'],[/revers|backing/i,'↩️'],[/left/i,'⬅️'],[/right/i,'➡️'],[/circle|T intersection|uncontrolled/i,'🔄'],[/follow|stopped behind|pass you/i,'🚗🚙'],[/yellow line|white line/,'🛣️'],[/\b(green|yellow|red)\b/i,'🚦'],[/speed|scanning/i,'⏱️'],[/highway|lane|road|hill/i,'🛣️'],[/./,'🚗']];
+const pic=q=>PICS[q]||`<div class="icon" aria-hidden="true">${ICONS.find(x=>x[0].test(q))[1]}</div>`;
+PICS['When approaching a yield sign, you must:']=PICS['What does this sign mean? (B)'];
+const app=document.getElementById('app');let qs,i,picks;
+const mix=a=>{a=[...a];for(let j=a.length-1;j>0;j--){const k=Math.random()*(j+1)|0;[a[j],a[k]]=[a[k],a[j]]}return a};
+function start(){qs=mix(BANK).slice(0,30).map(([q,c,...w])=>({q,c,o:mix([c,...w])}));i=0;picks=[];show()}
+function show(){const x=qs[i];
+app.innerHTML=`<p>Question ${i+1} of ${qs.length}</p><div class="qbox"><h2>${x.q.replace(/ \([AB]\)$/,'')}</h2></div><div class="mid"><div>${x.o.map((o,n)=>`<label><input type="radio" name="a" value="${n}"> ${'ABCD'[n]}. ${o}</label>`).join('')}</div><div class="pic">${pic(x.q)}</div></div><p id="msg" role="status"></p><p id="tally"></p><button id="next" disabled>${i<qs.length-1?'Next question':'Finish test'}</button>`;
+const b=document.getElementById('next');
+const tally=()=>{const r=picks.filter((a,n)=>a===qs[n].c).length;document.getElementById('tally').innerHTML=`<span class="good">Correct: ${r}</span><span class="bad">Incorrect: ${picks.length-r}</span>`};tally();
+app.querySelectorAll('input').forEach(r=>r.onchange=()=>{picks[i]=x.o[r.value];const ok=picks[i]===x.c;
+app.querySelectorAll('input').forEach(n=>{n.disabled=true;if(x.o[n.value]===x.c)n.parentElement.classList.add('right');else if(n===r)n.parentElement.classList.add('wrong')});
+const m=document.getElementById('msg');m.className=ok?'good':'bad';m.textContent=ok?'✓ Correct':'✗ Wrong. The correct answer is in green.';tally();b.disabled=false;
+const right=picks.filter((a,n)=>a===qs[n].c).length;
+if(right>=25||picks.length-right>=6){b.hidden=true;setTimeout(()=>{finish();scrollTo(0,0)},1200)}});
+b.onclick=()=>{++i<qs.length?show():finish();scrollTo(0,0)}}
+function finish(){const s=qs.filter((x,n)=>picks[n]===x.c).length,p=s>=25;
+app.innerHTML=`<h2 class="${p?'good':'bad'}">${p?'Passed':'Not passed'}: ${s} right, ${picks.length-s} wrong</h2><p>The test ends at 25 right (pass) or 6 wrong (fail).</p><button onclick="start()">Take another test</button>`+qs.slice(0,picks.length).map((x,n)=>`<hr><p>${n+1}. ${x.q.replace(/ \([AB]\)$/,'')}</p><div class="small">${pic(x.q)}</div><p class="${picks[n]===x.c?'good':'bad'}">Your answer: ${picks[n]}</p>${picks[n]===x.c?'':`<p>Correct answer: ${x.c}</p>`}`).join('')}
+app.innerHTML='<h2>30 questions, 25 correct to pass</h2><p>You’ll see if you’re right after each question. These are practice questions, not the real exam questions.</p><button onclick="start()">Start test</button>';
+</script>
+</body>
+</html>
