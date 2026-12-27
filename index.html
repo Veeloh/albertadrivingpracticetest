@@ -227,17 +227,18 @@ function home(){app.innerHTML='<h2>30 questions, 25 correct to pass</h2><p>You�
 function review(){const list=Object.keys(CH).map(n=>[+n,wrongIn(+n).length]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]);
 app.innerHTML='<h2>My mistakes by chapter</h2>'+(list.length?'<p>Most missed first. A question leaves the list once you get it right.</p>'+list.map(([n,c])=>`<p><button onclick="practise(${n})">Practise</button> Chapter ${n}: ${CH[n]} (${c} wrong)</p>`).join(''):'<p>Nothing here yet. Take a test and the questions you miss will show up.</p>')+'<button onclick="home()">Back to start</button>';scrollTo(0,0)}
 function show(){const x=qs[i];
-app.innerHTML=`<p>Question ${i+1} of ${qs.length}</p><div class="qbox"><h2>${x.q.replace(/ \([AB]\)$/,'')}</h2></div><div class="mid"><div>${x.o.map((o,n)=>`<label><input type="radio" name="a" value="${n}"> ${'ABCD'[n]}. ${o}</label>`).join('')}</div><div class="pic">${pic(x.q)}</div></div><p id="msg" role="status"></p><p id="tally"></p><button id="next" disabled>${i<qs.length-1?'Next question':'Finish test'}</button>`;
+app.innerHTML=`<p>Question ${i+1} of ${qs.length}</p><div class="qbox"><h2>${x.q.replace(/ \([AB]\)$/,'')}</h2></div><div class="mid"><div>${x.o.map((o,n)=>`<label><input type="radio" name="a" value="${n}"> ${'ABCD'[n]}. ${o}</label>`).join('')}</div><div class="pic">${pic(x.q)}</div></div><p id="msg" role="status"></p><p id="tally"></p><button id="next" disabled>${i<qs.length-1?'Next question':'Finish test'}</button> <button id="skip" ${picks.slice(i+1).every(a=>a!==undefined)?'disabled':''}>Skip question</button>`;
 const b=document.getElementById('next');
-const tally=()=>{const r=picks.filter((a,n)=>a===qs[n].c).length;document.getElementById('tally').innerHTML=`<span class="good">Correct: ${r}</span><span class="bad">Incorrect: ${picks.length-r}</span>`};tally();
+const tally=()=>{const right=picks.filter((a,n)=>a!==undefined&&a===qs[n].c).length;const answered=picks.filter(a=>a!==undefined).length;document.getElementById('tally').innerHTML=`<span class="good">Correct: ${right}</span><span class="bad">Incorrect: ${answered-right}</span>`};tally();
+document.getElementById('skip').onclick=()=>{const skipped=qs.splice(i,1)[0];qs.push(skipped);picks.splice(i,1);picks.push(undefined);show()};
 app.querySelectorAll('input').forEach(r=>r.onchange=()=>{picks[i]=x.o[r.value];const ok=picks[i]===x.c;remember(x.q,ok);
 app.querySelectorAll('input').forEach(n=>{n.disabled=true;if(x.o[n.value]===x.c)n.parentElement.classList.add('right');else if(n===r)n.parentElement.classList.add('wrong')});
 const m=document.getElementById('msg');m.className=ok?'good':'bad';m.textContent=ok?'✓ Correct':'✗ Wrong. The correct answer is in green.';tally();b.disabled=false;
-const right=picks.filter((a,n)=>a===qs[n].c).length;
-if(!practising&&(right>=25||picks.length-right>=6)){b.hidden=true;setTimeout(()=>{finish();scrollTo(0,0)},1200)}});
+const right=picks.filter((a,n)=>a!==undefined&&a===qs[n].c).length;const answered=picks.filter(a=>a!==undefined).length;
+if(!practising&&(right>=25||answered-right>=6)){b.hidden=true;document.getElementById('skip').hidden=true;setTimeout(()=>{finish();scrollTo(0,0)},1200)}});
 b.onclick=()=>{++i<qs.length?show():finish();scrollTo(0,0)}}
-function finish(){const s=qs.filter((x,n)=>picks[n]===x.c).length,p=s>=25;
-app.innerHTML=(practising?`<h2>Practice done: ${s} right, ${picks.length-s} wrong</h2>`:`<h2 class="${p?'good':'bad'}">${p?'Passed':'Not passed'}: ${s} right, ${picks.length-s} wrong</h2><p>The test ends at 25 right (pass) or 6 wrong (fail).</p>`)+`<button onclick="start()">Take another test</button> <button onclick="review()">My mistakes by chapter</button>`+qs.slice(0,picks.length).map((x,n)=>`<hr><p>${n+1}. ${x.q.replace(/ \([AB]\)$/,'')}</p><div class="small">${pic(x.q)}</div><p class="${picks[n]===x.c?'good':'bad'}">Your answer: ${picks[n]}</p>${picks[n]===x.c?'':`<p>Correct answer: ${x.c}</p>`}`).join('')}
+function finish(){const answered=qs.map((x,n)=>({x,n})).filter(v=>picks[v.n]!==undefined);const s=answered.filter(v=>picks[v.n]===v.x.c).length,p=s>=25,wrong=answered.length-s;
+app.innerHTML=(practising?`<h2>Practice done: ${s} right, ${wrong} wrong</h2>`:`<h2 class="${p?'good':'bad'}">${p?'Passed':'Not passed'}: ${s} right, ${wrong} wrong</h2><p>The test ends at 25 right (pass) or 6 wrong (fail).</p>`)+`<button onclick="start()">Take another test</button> <button onclick="review()">My mistakes by chapter</button>`+answered.map((v,n)=>{const x=v.x;return `<hr><p>${n+1}. ${x.q.replace(/ \([AB]\)$/,'')}</p><div class="small">${pic(x.q)}</div><p class="${picks[v.n]===x.c?'good':'bad'}">Your answer: ${picks[v.n]}</p>${picks[v.n]===x.c?'':`<p>Correct answer: ${x.c}</p>`}`}).join('')}
 home();
 </script>
 </body>
